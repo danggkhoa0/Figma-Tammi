@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="An infinite 3D tunnel of photographs. Press to start, move your pointer to look around, and press Escape to return." />
+    <link rel="icon" type="image/svg+xml" href="./src/icon.svg" />
+    <title>Infinite Gallery Tunnel — Khoa</title>
+  </head>
+  <body>
+    <main>
+      <canvas id="tunnel" aria-label="Infinite 3D photo gallery"></canvas>
+      <button id="start" type="button" aria-describedby="instructions">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden="true">
+          <path d="M1 2.1a1.3 1.3 0 0 1 1.97-1.12l10 5.9a1.3 1.3 0 0 1 0 2.24l-10 5.9A1.3 1.3 0 0 1 1 13.9z"/>
+        </svg>
+        Press to start
+      </button>
+      <p id="instructions" hidden>Move your pointer to look around. Press Escape to return to the start button.</p>
+      <p id="error" role="alert" hidden>This gallery requires WebGL 2. Enable hardware acceleration or try another browser.</p>
+      <noscript>Enable JavaScript to view this gallery.</noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
