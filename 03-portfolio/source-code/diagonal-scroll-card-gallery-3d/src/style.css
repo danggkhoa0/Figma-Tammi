@@ -1,0 +1,189 @@
+:root {
+  --bg-black: #000000;
+  --text-heading: #e5e5e5;
+  --text-nav-active: #ffffff;
+  --text-nav-muted: rgba(255, 255, 255, 0.45);
+  --font-serif-italic: 'Newsreader', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --overlay-pad-x: clamp(1.5rem, 3.5vw, 3.5rem);
+  --overlay-pad-y: clamp(1.5rem, 3.8vh, 3.25rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: var(--bg-black);
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Container chính full-screen nền đen tuyền */
+.projects-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-black);
+  overflow: hidden;
+}
+
+/* WebGL Canvas chèn từ Three.js */
+.projects-section canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+}
+
+/* Lớp UI Overlay đè lên canvas, không chặn thao tác chuột với canvas */
+.ui-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Góc trên-trái: Tiêu đề "Người tham dự" */
+.overlay-header {
+  position: absolute;
+  top: var(--overlay-pad-y);
+  left: var(--overlay-pad-x);
+}
+
+.section-heading {
+  font-family: var(--font-serif-italic);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+  user-select: none;
+}
+
+/* Cạnh trái giữa màn hình: Cột danh sách avatar tròn */
+.avatars-wrapper {
+  position: absolute;
+  left: var(--overlay-pad-x);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.avatars-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-item {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background-color: #141414;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  will-change: transform, opacity;
+}
+
+/* Góc dưới-phải: Menu điều hướng xếp dọc căn lề phải */
+.section-nav {
+  position: absolute;
+  right: var(--overlay-pad-x);
+  bottom: var(--overlay-pad-y);
+  text-align: right;
+}
+
+.section-nav__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.section-nav__item {
+  font-family: var(--font-sans);
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-nav-muted);
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+  user-select: none;
+}
+
+.section-nav__item.is-active {
+  font-size: clamp(1.12rem, 1.45vw, 1.4rem);
+  font-weight: 600;
+  color: var(--text-nav-active);
+}
+
+/* Toast thông báo nhỏ khi click card giữa */
+.project-toast {
+  position: absolute;
+  left: var(--overlay-pad-x);
+  bottom: var(--overlay-pad-y);
+  z-index: 3;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.project-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --overlay-pad-x: 1.25rem;
+    --overlay-pad-y: 1.35rem;
+  }
+
+  .avatars-wrapper {
+    top: auto;
+    bottom: var(--overlay-pad-y);
+    transform: none;
+  }
+
+  .avatars-column {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .avatar-item {
+    width: 38px;
+    height: 38px;
+  }
+
+  .project-toast {
+    bottom: calc(var(--overlay-pad-y) + 52px);
+  }
+}

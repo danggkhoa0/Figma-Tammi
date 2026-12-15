@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Diagonal Scroll Card Gallery — UXCamp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <section class="projects-section" id="projects-section">
+        <!-- Three.js WebGL Canvas được chèn vào đây (z-index: 1) -->
+
+        <div class="ui-overlay" aria-hidden="false">
+          <!-- Góc trên-trái: Tiêu đề serif nghiêng -->
+          <header class="overlay-header">
+            <h2 class="section-heading">Người tham dự</h2>
+          </header>
+
+          <!-- Cạnh trái giữa màn hình: Cột avatar thành viên (1–4 avatar) -->
+          <aside class="avatars-wrapper" aria-label="Thành viên thực hiện dự án">
+            <div class="avatars-column" id="avatars-column"></div>
+          </aside>
+
+          <!-- Góc dưới-phải: Menu điều hướng xếp dọc căn lề phải -->
+          <nav class="section-nav" aria-label="Điều hướng nội dung">
+            <ul class="section-nav__list">
+              <li class="section-nav__item">
+                <span>Đến từ</span>
+              </li>
+              <li class="section-nav__item">
+                <span>Họ là ai</span>
+              </li>
+              <li class="section-nav__item is-active" aria-current="page">
+                <span>Đã làm gì</span>
+              </li>
+              <li class="section-nav__item">
+                <span>Nói về UXCamp</span>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Feedback tinh tế khi click vào card ở giữa -->
+        <div class="project-toast" id="project-toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
