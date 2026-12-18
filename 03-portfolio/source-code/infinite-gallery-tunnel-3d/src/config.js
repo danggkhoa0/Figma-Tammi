@@ -18,5 +18,5 @@ export const CONFIG = {
   parallaxStrength: 0.28,
   parallaxLerp: 0.065,
 
-  showGui: false,
+  showGui: true,
 }

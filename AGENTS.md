@@ -19,6 +19,10 @@
 4. **An toàn trước khi sửa lớn**: Trước khi xóa layer, thay đổi hàng loạt hoặc sửa component dùng chung, hãy tóm tắt thay đổi và hỏi xác nhận (hoặc đề xuất nhân bản frame / tạo branch / lưu version trước).
 5. **Kiểm tra trực quan sau khi sửa**: Sau mỗi thao tác chỉnh sửa trên Figma, luôn chụp lại bằng `get_screenshot` để tự kiểm tra bố cục, căn lề, tràn chữ và độ tương phản trước khi báo xong.
 
+## Quy ước hai link Figma cho Tammi Duo
+- Khi Khoa yêu cầu adapt sang Duo hoặc chỉ gửi hai link Figma Design, đọc thêm [figma-adapt-duo](.agents/skills/figma-adapt-duo/SKILL.md) cùng `figma-design-assistant`. Link đầu là mẫu nguồn, link sau là nơi làm. Ưu tiên nhãn và yêu cầu cụ thể của Khoa nếu có.
+- Khi đích là Tammi Duo, hai link theo quy ước này là yêu cầu dựng các màn sáng vào đích cho Outer, Inner Landscape và Inner Portrait. Tự tìm UI tham chiếu trong file. Nếu Khoa chỉ yêu cầu review, so sánh hoặc giải thích thì chỉ đọc.
+
 ## Cấu trúc thư mục dự án trong Workspace
 - Các nhóm thư mục gốc (đánh số để giữ đúng thứ tự hiển thị):
   - `01-viettel/`: chứa các dự án Viettel tách riêng từng folder con (hiện có `01-viettel/tammi/`); mỗi dự án con tự chứa `figma-links.md`, `source-code/`, `assets/`, `references/`, `contents/`.

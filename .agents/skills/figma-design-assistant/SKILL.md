@@ -38,6 +38,11 @@ Chọn đúng quy trình và luôn nạp skill bắt buộc đi kèm:
 | **Viết / Review Spec & PRD** | `figma-spec` | Đọc ngữ cảnh màn hình → viết spec rõ ràng (mục tiêu, user flow, acceptance criteria, edge cases). |
 | **Design ↔ Code / Handoff** | `figma-design-to-code` hoặc `figma-code-workflows` | Đọc `get_design_context` + `get_variable_defs` + `get_code_connect_map` để đồng bộ thiết kế và code. |
 
+### Layout Grid cho màn hình mới
+
+- Gắn **đúng 1 Layout Grid** của Figma vào Frame gốc của **mỗi màn hình tạo mới**, kể cả bản nhân đôi và từng state dựng thành màn riêng. Nếu Frame đã có grid phù hợp thì giữ lại, tránh gắn trùng. Không vẽ grid bằng layer.
+- Ưu tiên Grid Style trong Design System hoặc grid của màn mẫu cùng kích thước và bố cục ở file đích. Nếu chưa có mẫu, dùng Columns dạng Stretch, chọn số cột, margin và gutter theo vùng nội dung, padding và spacing thực tế.
+
 ## 3. Nguyên tắc an toàn khi chỉnh sửa trên Figma
 
 - **Không phá bản gốc**: Khi thử phương án mới hoặc chỉnh sửa lớn trên màn hình có sẵn, mặc định **nhân bản frame sang bên cạnh** (đặt tên rõ như `[Screen] - Option B` hoặc `[Screen] - Proposed`) trừ khi Khoa yêu cầu sửa trực tiếp lên frame gốc.
@@ -48,7 +53,8 @@ Chọn đúng quy trình và luôn nạp skill bắt buộc đi kèm:
 
 Sau **mọi** thao tác tạo hoặc sửa bằng `use_figma`, bắt buộc thực hiện vòng kiểm tra sau:
 1. Gọi `get_screenshot` trên node vừa tạo/sửa.
-2. Tự rà soát 5 điểm:
+2. Tự rà soát các điểm sau:
+   - **Layout Grid**: Đọc `layoutGrids` trên từng Frame màn hình mới sau khi resize để xác nhận có đúng 1 grid và thông số khớp bố cục. Nếu thiếu, trùng hoặc lệch, sửa trên bản mới rồi kiểm tra lại.
    - **Bố cục & Auto Layout**: Padding, gap, alignment đều nhau; không bị chồng layer hay cắt chữ (clipping/overflow).
    - **Thứ bậc thị giác (Visual Hierarchy)**: Tiêu đề, nội dung phụ, CTA chính/phụ phân tách rõ ràng.
    - **Độ tương phản & dễ đọc**: Chữ đủ tương phản (đặc biệt chữ nhỏ và nút bấm), kích thước chữ và vùng chạm hợp lý (mobile touch target >= 44x44px).
